@@ -119,6 +119,22 @@ const ARTICLES=[
 // ─── PUBLICATIONS ─────────────────────────────────────────────────────────────
 const PUBLICATIONS=[
   {
+    authors:"Pracucci A., Giovanardi M., Daniele A., Saracino S.",year:2026,
+    title:"A Multi-Level Digital Passport Architecture for Emerging Regional Value Chains: Batch-Level Passports for Agro-Waste-Based Construction Products",
+    journal:"Sustainability",volume:"18(24), 12960",
+    doi:"10.3390/su182412960",
+    url:"https://www.mdpi.com/2071-1050/18/24/12960",
+    project:"Agro.build.ER",open:true,
+  },
+  {
+    authors:"Giovanardi M., Pollet F., Pracucci A.",year:2026,
+    title:"Early-Stage Performance Benchmarking Blueprint for Bio-Based Construction Product Development",
+    journal:"Sustainability",volume:"18(23), 12122",
+    doi:"10.3390/su182312122",
+    url:"https://www.mdpi.com/2071-1050/18/23/12122",
+    project:"BIOS MATER",open:true,
+  },
+  {
     authors:"Pracucci A., Giovanardi M., Zara A.",year:2026,
     title:"Designing an extended reality platform to optimise operation and maintenance for dynamic building envelopes",
     journal:"Journal of Facade Design and Engineering",volume:"14(1), pp. 17–38",
