@@ -390,7 +390,7 @@ export default function InsightsPage(){
         <div style={{background:C.white,padding:"40px 0 96px"}}>
           <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
             <p style={{fontSize:14,color:C.inkLight,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",lineHeight:1.7,margin:"0 0 32px",maxWidth:640}}>
-              Peer-reviewed scientific publications by the Levery team. Open access articles are freely available at the linked DOI.
+              {lang==="it"?"Pubblicazioni scientifiche peer-reviewed del team Levery. Gli articoli open access sono liberamente consultabili tramite il DOI indicato.":"Peer-reviewed scientific publications by the Levery team. Open access articles are freely available at the linked DOI."}
             </p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}} className="l-grid">
               {PUBLICATIONS.map((p,i)=>(<PubCard key={i} p={p}/>))}
@@ -404,7 +404,7 @@ export default function InsightsPage(){
         <div style={{background:C.white,padding:"40px 0 96px"}}>
           <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
             <p style={{fontSize:14,color:C.inkLight,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",lineHeight:1.7,margin:"0 0 32px",maxWidth:640}}>
-              External media coverage and press mentions of Levery, its research and products.
+              {lang==="it"?"Articoli e citazioni su Levery, la sua ricerca e i suoi prodotti nei media esterni.":"External media coverage and press mentions of Levery, its research and products."}
             </p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}} className="l-grid">
               {PRESS.map((p,i)=>(<PressCard key={i} p={p}/>))}
@@ -416,13 +416,45 @@ export default function InsightsPage(){
       {/* CTA */}
       <div style={{background:"#E2DBCE",padding:"64px 0"}}>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px",textAlign:"center"}}>
-          <h2 style={{fontSize:28,fontWeight:400,color:C.brand,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 12px"}}>Want R&D insights tailored to your sector?</h2>
-          <p style={{fontSize:15,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>Book a call and we will walk you through what is relevant for your business.</p>
-          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:C.brand,color:C.white,padding:"13px 32px",borderRadius:2,fontSize:15,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>Book a call →</a>
+          <h2 style={{fontSize:28,fontWeight:400,color:C.brand,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 12px"}}>{lang==="it"?"Vuoi approfondimenti R&D sul tuo settore?":"Want R&D insights tailored to your sector?"}</h2>
+          <p style={{fontSize:15,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{lang==="it"?"Prenota una call: ti mostriamo cosa è rilevante per la tua azienda.":"Book a call and we will walk you through what is relevant for your business."}</p>
+          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:C.brand,color:C.white,padding:"13px 32px",borderRadius:2,fontSize:15,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>{lang==="it"?"Prenota una call →":"Book a call →"}</a>
         </div>
       </div>
 
-            <footer style={{background:"#111820",padding:"48px 0 0"}}>
+      {/* NEWSLETTER */}
+      <div style={{background:"#111820",borderTop:"1px solid rgba(255,255,255,0.08)",padding:"56px 0"}}>
+        <div style={{maxWidth:520,margin:"0 auto",padding:"0 32px",textAlign:"center"}}>
+          <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.16em",color:"rgba(255,255,255,0.25)",textTransform:"uppercase",margin:"0 0 10px"}}>{lang==="it"?"Rimani aggiornato":"Stay informed"}</p>
+          <p style={{fontSize:20,fontWeight:400,color:"rgba(255,255,255,0.85)",fontFamily:"'Pagella','Georgia',serif",margin:"0 0 8px",lineHeight:1.4,whiteSpace:"pre-line"}}>{lang==="it"?"Una email al mese.\nR&D e innovazione per il settore delle costruzioni.":"One email per month.\nR&D and innovation news for the construction industry."}</p>
+          <p style={{fontSize:12,color:"rgba(255,255,255,0.3)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{lang==="it"?"Niente spam. Cancellazione in qualsiasi momento.":"No spam. Unsubscribe at any time."}</p>
+          <div style={{display:"flex",gap:8,maxWidth:400,margin:"0 auto"}}>
+            <input type="email" id="nl-insights" placeholder={lang==="it"?"La tua email aziendale":"Your work email"}
+              style={{flex:1,padding:"12px 14px",borderRadius:2,border:"1px solid rgba(255,255,255,0.15)",background:"rgba(255,255,255,0.06)",color:"#fff",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",outline:"none"}}/>
+            <button
+              style={{background:"#E2DBCE",color:"#2D4059",padding:"12px 20px",borderRadius:2,border:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,cursor:"pointer",whiteSpace:"nowrap"}}
+              onClick={async()=>{
+                const el=document.getElementById("nl-insights");
+                if(!el||!el.value)return;
+                try{
+                  await fetch("https://formspree.io/f/xdajryvo",{
+                    method:"POST",
+                    headers:{"Content-Type":"application/json","Accept":"application/json"},
+                    body:JSON.stringify({email:el.value,_subject:"Newsletter subscription",type:"newsletter"})
+                  });
+                  el.value="";
+                  el.placeholder=lang==="it"?"✓ Iscritto":"✓ Subscribed";
+                }catch(e){
+                  el.placeholder=lang==="it"?"Riprova":"Try again";
+                }
+              }}>
+              {lang==="it"?"Iscriviti":"Subscribe"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer style={{background:"#111820",padding:"48px 0 0"}}>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px 32px",display:"grid",gridTemplateColumns:"2fr 1fr 1.4fr",gap:56,borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
           <div>
             <img src="/logo-color.svg" alt="Levery" height="72" style={{display:"block"}}/>
