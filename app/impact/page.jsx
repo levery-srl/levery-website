@@ -1,8 +1,8 @@
 'use client'
 import { useState, useEffect } from "react";
 
-const C={brand:"#2D4059",green:"#1E6B45",white:"#FFFFFF",sand:"#F5F2EC",
-  ink:"#1A1A1A",inkMid:"#4A4A4A",inkLight:"#8A8A8A",rule:"#E0DBD3"};
+const C={brand:"#2D4059",green:"#2D4059",white:"#FFFFFF",sand:"#E2DBCE",
+  ink:"#1A1A1A",inkMid:"#4A4A4A",inkLight:"#4F5663",rule:"#E0DBD3"};
 const BOOKING="https://outlook.office.com/book/InfoLevert@levery.it/";
 
 const COPY={
@@ -79,12 +79,12 @@ function Nav({lang, setLang, currentPath}){
         <a href="/" style={{textDecoration:"none",display:"flex",alignItems:"center",gap:9}}><img src="/logo-icon.svg" alt="" height="28" style={{display:"block"}}/><span style={{fontFamily:"'Gilmer Heavy',sans-serif",fontSize:19,color:"#fff",letterSpacing:"-0.01em",lineHeight:1,userSelect:"none"}}>Levery</span></a>
         <ul style={{display:"flex",gap:28,listStyle:"none",margin:0,padding:0}} className="l-nav-links">
           {links.map(([label,href])=>(
-            <li key={href}><a href={href} style={{color:currentPath===href?"#fff":"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",borderBottom:currentPath===href?"1px solid rgba(255,255,255,0.35)":"none",paddingBottom:2}}>{label}</a></li>
+            <li key={href}><a href={href} style={{color:currentPath===href?"#fff":"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",borderBottom:currentPath===href?"1px solid rgba(255,255,255,0.35)":"none",paddingBottom:2}}>{label}</a></li>
           ))}
         </ul>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <button onClick={toggleLang} style={{background:"none",border:"1px solid rgba(255,255,255,0.2)",color:"rgba(255,255,255,0.55)",fontSize:11,fontFamily:"monospace",letterSpacing:"0.1em",padding:"4px 10px",borderRadius:2,cursor:"pointer"}}>{lang==="en"?"IT":"EN"}</button>
-          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{background:"#1E6B45",color:"#FFFFFF",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}>Book a call</a>
+          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{background:"#E2DBCE",color:"#2D4059",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}>Book a call</a>
         </div>
       </div>
     </nav>
@@ -109,7 +109,7 @@ export default function ImpactPage(){
   }
 
   return(
-    <div style={{fontFamily:"'Georgia',serif",color:C.ink,background:C.white,minHeight:"100vh"}}>
+    <div style={{fontFamily:"'Pagella','Georgia',serif",color:C.ink,background:C.white,minHeight:"100vh"}}>
       <style>{`*{box-sizing:border-box}body{margin:0}@media(max-width:900px){.l-nav-links{display:none!important}.l-grid{grid-template-columns:1fr!important}}`}</style>
 
       {/* NAV */}
@@ -118,14 +118,14 @@ export default function ImpactPage(){
           <a href="/" style={{textDecoration:"none",display:"flex",alignItems:"center",gap:9}}><img src="/logo-icon.svg" alt="" height="28" style={{display:"block"}}/><span style={{fontFamily:"'Gilmer Heavy',sans-serif",fontSize:19,color:"#fff",letterSpacing:"-0.01em",lineHeight:1,userSelect:"none"}}>Levery</span></a>
           <ul style={{display:"flex",gap:28,listStyle:"none",margin:0,padding:0}} className="l-nav-links">
             {[["Work","Lavori","/work"],["Products","Prodotti","/products"],["Insights","Insights","/insights"],["Impact","Impatto","/impact"],["Team","Team","/team"],["Contact","Contatti","/contact"]].map(([en,it,path])=>(
-              <li key={path}><a href={path} style={{color:path==="/impact"?"#fff":"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",borderBottom:path==="/impact"?"1px solid rgba(255,255,255,0.35)":"none",paddingBottom:2}}
+              <li key={path}><a href={path} style={{color:path==="/impact"?"#fff":"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",borderBottom:path==="/impact"?"1px solid rgba(255,255,255,0.35)":"none",paddingBottom:2}}
               >{lang==="it"?it:en}</a></li>
             ))}
           </ul>
           <div style={{display:"flex",alignItems:"center",gap:8}}>
             <button onClick={()=>{const nl=lang==="en"?"it":"en";setLang(nl);if(typeof localStorage!=="undefined")localStorage.setItem("levery_lang",nl)}} style={{background:"none",border:"1px solid rgba(255,255,255,0.2)",color:"rgba(255,255,255,0.55)",fontSize:11,fontFamily:"monospace",letterSpacing:"0.1em",padding:"4px 10px",borderRadius:2,cursor:"pointer"}}
             >{lang==="en"?"IT":"EN"}</button>
-            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{background:"#1E6B45",color:"#FFFFFF",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}
+            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{background:"#E2DBCE",color:"#2D4059",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}
             >{lang==="it"?"Prenota una call":"Book a call"}</a>
           </div>
         </div>
@@ -142,8 +142,8 @@ export default function ImpactPage(){
             <span style={{fontFamily:"monospace",fontSize:22,color:"rgba(255,255,255,0.15)",letterSpacing:"-0.02em"}}>04</span>
             <span style={{fontSize:9,fontFamily:"monospace",letterSpacing:"0.18em",color:"rgba(255,255,255,0.3)",textTransform:"uppercase"}}>{t.pageLabel}</span>
           </div>
-          <h1 style={{fontSize:"clamp(36px,3.5vw,52px)",fontWeight:400,color:C.white,margin:"0 0 16px",fontFamily:"'Georgia',serif",lineHeight:1.05}}>{t.pageTitle}</h1>
-          <p style={{fontSize:16,color:"rgba(255,255,255,0.55)",margin:0,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontStyle:"italic",maxWidth:600,lineHeight:1.7}}>{t.pageSub}</p>
+          <h1 style={{fontSize:"clamp(36px,3.5vw,52px)",fontWeight:400,color:C.white,margin:"0 0 16px",fontFamily:"'Pagella','Georgia',serif",lineHeight:1.05}}>{t.pageTitle}</h1>
+          <p style={{fontSize:16,color:"rgba(255,255,255,0.55)",margin:0,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontStyle:"italic",maxWidth:600,lineHeight:1.7}}>{t.pageSub}</p>
         </div>
       </div>
 
@@ -151,10 +151,10 @@ export default function ImpactPage(){
       <div style={{background:C.white,padding:"80px 0",borderBottom:`1px solid ${C.rule}`}}>
         <div style={{...inner}}>
           <h2 style={{fontSize:13,fontFamily:"monospace",letterSpacing:"0.14em",color:C.inkLight,textTransform:"uppercase",margin:"0 0 16px"}}>{t.commitTitle}</h2>
-          <p style={{fontSize:16,color:C.inkMid,lineHeight:1.8,fontFamily:"'Helvetica Neue',Arial,sans-serif",maxWidth:720,margin:"0 0 40px"}}>{t.commitBody}</p>
+          <p style={{fontSize:16,color:C.inkMid,lineHeight:1.8,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",maxWidth:720,margin:"0 0 40px"}}>{t.commitBody}</p>
           <div style={{display:"flex",flexWrap:"wrap",gap:12}}>
             {(t.sdgs||[]).map((sdg,i)=>(
-              <span key={i} style={{fontSize:12,fontFamily:"'Helvetica Neue',Arial,sans-serif",color:C.green,border:`1px solid ${C.green}`,borderRadius:2,padding:"6px 14px"}}>{sdg}</span>
+              <span key={i} style={{fontSize:12,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",color:"#1E6B45",border:"1px solid #1E6B45",borderRadius:2,padding:"6px 14px"}}>{sdg}</span>
             ))}
           </div>
         </div>
@@ -167,8 +167,8 @@ export default function ImpactPage(){
           <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:32}} className="l-grid">
             {(t.metrics||[]).map((m,i)=>(
               <div key={i}>
-                <p style={{fontSize:40,fontWeight:400,color:C.brand,fontFamily:"'Georgia',serif",margin:"0 0 8px",lineHeight:1}}>{m.value}</p>
-                <p style={{fontSize:13,color:C.inkMid,fontFamily:"'Helvetica Neue',Arial,sans-serif",lineHeight:1.5,margin:0}}>{m.label}</p>
+                <p style={{fontSize:40,fontWeight:400,color:C.brand,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 8px",lineHeight:1}}>{m.value}</p>
+                <p style={{fontSize:13,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",lineHeight:1.5,margin:0}}>{m.label}</p>
               </div>
             ))}
           </div>
@@ -179,30 +179,30 @@ export default function ImpactPage(){
       <div style={{background:C.white,padding:"80px 0",borderBottom:`1px solid ${C.rule}`}}>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
           <h2 style={{fontSize:13,fontFamily:"monospace",letterSpacing:"0.14em",color:C.inkLight,textTransform:"uppercase",margin:"0 0 16px"}}>{t.reportTitle||"Annual Benefit Report"}</h2>
-          <p style={{fontSize:15,color:C.inkMid,lineHeight:1.8,fontFamily:"'Helvetica Neue',Arial,sans-serif",maxWidth:600,margin:"0 0 32px"}}>{t.reportSub}</p>
+          <p style={{fontSize:15,color:C.inkMid,lineHeight:1.8,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",maxWidth:600,margin:"0 0 32px"}}>{t.reportSub}</p>
           <div style={{display:"flex",gap:16,flexWrap:"wrap"}}>
             <a href="/docs/levery-benefit-report-2024.pdf" target="_blank" rel="noopener noreferrer"
               style={{padding:"20px 24px",border:`1px solid ${C.green}`,borderRadius:2,minWidth:220,textDecoration:"none",display:"block",cursor:"pointer"}}>
-              <p style={{fontSize:14,fontWeight:500,color:C.ink,fontFamily:"'Georgia',serif",margin:"0 0 6px"}}>{t.report2024||"2024 Annual Report"}</p>
-              <p style={{fontSize:12,color:C.green,fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:0}}>{t.report2024note||"Download PDF"} ↓</p>
+              <p style={{fontSize:14,fontWeight:500,color:C.ink,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 6px"}}>{t.report2024||"2024 Annual Report"}</p>
+              <p style={{fontSize:12,color:C.green,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:0}}>{t.report2024note||"Download PDF"} ↓</p>
             </a>
             <a href="/docs/levery-benefit-report-2025.pdf" target="_blank" rel="noopener noreferrer"
               style={{padding:"20px 24px",border:`1px solid ${C.green}`,borderRadius:2,minWidth:220,textDecoration:"none",display:"block",cursor:"pointer"}}>
-              <p style={{fontSize:14,fontWeight:500,color:C.ink,fontFamily:"'Georgia',serif",margin:"0 0 6px"}}>{t.report2025||"2025 Annual Report"}</p>
-              <p style={{fontSize:12,color:C.green,fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:0}}>{t.report2025note||"Download PDF"} ↓</p>
+              <p style={{fontSize:14,fontWeight:500,color:C.ink,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 6px"}}>{t.report2025||"2025 Annual Report"}</p>
+              <p style={{fontSize:12,color:C.green,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:0}}>{t.report2025note||"Download PDF"} ↓</p>
             </a>
           </div>
-          <p style={{fontSize:12,color:C.inkLight,fontFamily:"'Helvetica Neue',Arial,sans-serif",marginTop:16}}>
+          <p style={{fontSize:12,color:C.inkLight,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginTop:16}}>
           </p>
         </div>
       </div>
 
       {/* CTA */}{/* CTA */}
-      <div style={{background:C.green,padding:"64px 0"}}>
+      <div style={{background:"#E2DBCE",padding:"64px 0"}}>
         <div style={{...inner,textAlign:"center"}}>
-          <h2 style={{fontSize:28,fontWeight:400,color:C.white,fontFamily:"'Georgia',serif",margin:"0 0 12px"}}>{t.ctaTitle}</h2>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.75)",fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{t.ctaSub}</p>
-          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:C.white,color:C.green,padding:"13px 32px",borderRadius:2,fontSize:15,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>{t.ctaBtn}</a>
+          <h2 style={{fontSize:28,fontWeight:400,color:C.brand,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 12px"}}>{t.ctaTitle}</h2>
+          <p style={{fontSize:15,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{t.ctaSub}</p>
+          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:C.brand,color:C.white,padding:"13px 32px",borderRadius:2,fontSize:15,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>{t.ctaBtn}</a>
         </div>
       </div>
 
@@ -211,13 +211,13 @@ export default function ImpactPage(){
       <div style={{background:"#111820",borderTop:"1px solid rgba(255,255,255,0.08)",padding:"56px 0"}}>
         <div style={{maxWidth:520,margin:"0 auto",padding:"0 32px",textAlign:"center"}}>
           <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.16em",color:"rgba(255,255,255,0.25)",textTransform:"uppercase",margin:"0 0 10px"}}>{lang==="it"?"Rimani aggiornato":"Stay informed"}</p>
-          <p style={{fontSize:20,fontWeight:400,color:"rgba(255,255,255,0.85)",fontFamily:"'Georgia',serif",margin:"0 0 8px",lineHeight:1.4,whiteSpace:"pre-line"}}>{lang==="it"?"Una email al mese.\nR&D e innovazione per il settore delle costruzioni.":"One email per month.\nR&D and innovation news for the construction industry."}</p>
-          <p style={{fontSize:12,color:"rgba(255,255,255,0.3)",fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{lang==="it"?"Niente spam. Cancellazione in qualsiasi momento.":"No spam. Unsubscribe at any time."}</p>
+          <p style={{fontSize:20,fontWeight:400,color:"rgba(255,255,255,0.85)",fontFamily:"'Pagella','Georgia',serif",margin:"0 0 8px",lineHeight:1.4,whiteSpace:"pre-line"}}>{lang==="it"?"Una email al mese.\nR&D e innovazione per il settore delle costruzioni.":"One email per month.\nR&D and innovation news for the construction industry."}</p>
+          <p style={{fontSize:12,color:"rgba(255,255,255,0.3)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{lang==="it"?"Niente spam. Cancellazione in qualsiasi momento.":"No spam. Unsubscribe at any time."}</p>
           <div style={{display:"flex",gap:8,maxWidth:400,margin:"0 auto"}}>
             <input type="email" id="nl-impact" placeholder={lang==="it"?"La tua email aziendale":"Your work email"}
-              style={{flex:1,padding:"12px 14px",borderRadius:2,border:"1px solid rgba(255,255,255,0.15)",background:"rgba(255,255,255,0.06)",color:"#fff",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",outline:"none"}}/>
+              style={{flex:1,padding:"12px 14px",borderRadius:2,border:"1px solid rgba(255,255,255,0.15)",background:"rgba(255,255,255,0.06)",color:"#fff",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",outline:"none"}}/>
             <button
-              style={{background:"#1E6B45",color:"#fff",padding:"12px 20px",borderRadius:2,border:"none",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,cursor:"pointer",whiteSpace:"nowrap"}}
+              style={{background:"#E2DBCE",color:"#2D4059",padding:"12px 20px",borderRadius:2,border:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,cursor:"pointer",whiteSpace:"nowrap"}}
               onClick={async()=>{
                 const el=document.getElementById("nl-impact");
                 if(!el||!el.value)return;
@@ -243,28 +243,28 @@ export default function ImpactPage(){
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px 32px",display:"grid",gridTemplateColumns:"2fr 1fr 1.4fr",gap:56,borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
           <div>
             <img src="/logo-color.svg" alt="Levery" height="72" style={{display:"block"}}/>
-            <p style={{fontSize:14,color:"rgba(255,255,255,0.3)",fontFamily:"'Georgia',serif",fontStyle:"italic",lineHeight:1.7,marginTop:14}}>{lang==="it"?"R&D specializzato, costruito intorno al tuo team.":"Specialist R&D, built around your team."}</p>
+            <p style={{fontSize:14,color:"rgba(255,255,255,0.3)",fontFamily:"'Pagella','Georgia',serif",fontStyle:"italic",lineHeight:1.7,marginTop:14}}>{lang==="it"?"R&D specializzato, costruito intorno al tuo team.":"Specialist R&D, built around your team."}</p>
             <div style={{display:"flex",gap:8,marginTop:16,flexWrap:"wrap"}}>
               <a href="/impact" style={{display:"inline-flex",alignItems:"center",gap:6,textDecoration:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:2,padding:"4px 10px"}}>
                 <span style={{fontSize:9,color:"#A8E6CF",fontFamily:"monospace"}}>⬡</span>
-                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Società Benefit · Il nostro impatto →":"Società Benefit · Our impact →"}</span>
+                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Società Benefit · Il nostro impatto →":"Società Benefit · Our impact →"}</span>
               </a>
               <a href="https://www.buildingenvelopealliance.eu/" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,textDecoration:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:2,padding:"4px 10px"}}>
                 <span style={{fontSize:9,color:"#7EC8E3",fontFamily:"monospace"}}>◈</span>
-                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Socio fondatore BEA →":"Founding member of BEA →"}</span>
+                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Socio fondatore BEA →":"Founding member of BEA →"}</span>
               </a>
             </div>
           </div>
           <div>
             <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.14em",color:"rgba(255,255,255,0.18)",textTransform:"uppercase",marginBottom:14}}>Legal</p>
-            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Helvetica Neue',Arial,sans-serif",marginBottom:9}}>Via Pisino 66, 47814 Bellaria Igea Marina (RN)</span>
-            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Helvetica Neue',Arial,sans-serif",marginBottom:9}}>VAT 04730050400</span>
-            <a href="/privacy" style={{display:"block",fontSize:12,color:"rgba(255,255,255,0.45)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Privacy & Cookie Policy</a>
+            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginBottom:9}}>Via Pisino 66, 47814 Bellaria Igea Marina (RN)</span>
+            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginBottom:9}}>VAT 04730050400</span>
+            <a href="/privacy" style={{display:"block",fontSize:12,color:"rgba(255,255,255,0.45)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Privacy & Cookie Policy</a>
           </div>
           <div>
             <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.14em",color:"rgba(255,255,255,0.18)",textTransform:"uppercase",marginBottom:14}}>Contact</p>
-            <a href="mailto:info@levery.it" style={{display:"block",fontSize:13,color:"rgba(255,255,255,0.45)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none",marginBottom:9}}>info@levery.it</a>
-            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:13,color:"#A8E6CF",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Book a call →</a>
+            <a href="mailto:info@levery.it" style={{display:"block",fontSize:13,color:"rgba(255,255,255,0.45)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none",marginBottom:9}}>info@levery.it</a>
+            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:13,color:"#A8E6CF",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Book a call →</a>
           </div>
         </div>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"16px 32px"}}>

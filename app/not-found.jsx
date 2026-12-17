@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from "react";
 
-const C = {brand:"#2D4059",green:"#1E6B45",white:"#FFFFFF",ink:"#1A1A1A",inkMid:"#4A4A4A",sand:"#F5F2EC",rule:"#E0DBD3"};
+const C = {brand:"#2D4059",green:"#2D4059",white:"#FFFFFF",ink:"#1A1A1A",inkMid:"#4A4A4A",sand:"#E2DBCE",rule:"#E0DBD3"};
 const BOOKING = "https://outlook.office.com/book/InfoLevert@levery.it/";
 
 export default function NotFound(){
@@ -48,7 +48,7 @@ export default function NotFound(){
   const copy = t[lang]||t["en"];
 
   return(
-    <div style={{minHeight:"100vh",background:C.brand,display:"flex",flexDirection:"column",fontFamily:"'Georgia','Times New Roman',serif"}}>
+    <div style={{minHeight:"100vh",background:C.brand,display:"flex",flexDirection:"column",fontFamily:"'Pagella','Georgia','Times New Roman',serif"}}>
       <style>{`*{box-sizing:border-box}body{margin:0}`}</style>
 
       {/* NAV */}
@@ -60,7 +60,7 @@ export default function NotFound(){
             {lang==="en"?"IT":"EN"}
           </button>
           <a href={BOOKING} target="_blank" rel="noopener noreferrer"
-            style={{background:C.green,color:C.white,padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}>
+            style={{background:"#E2DBCE",color:C.brand,padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}>
             {copy.cta2}
           </a>
         </div>
@@ -84,17 +84,17 @@ export default function NotFound(){
           <h1 style={{fontSize:"clamp(28px,3vw,44px)",fontWeight:400,color:C.white,margin:"0 0 16px",lineHeight:1.1}}>
             {copy.title}
           </h1>
-          <p style={{fontSize:16,color:"rgba(255,255,255,0.5)",fontFamily:"'Helvetica Neue',Arial,sans-serif",fontStyle:"italic",margin:"0 0 40px",lineHeight:1.6}}>
+          <p style={{fontSize:16,color:"rgba(255,255,255,0.5)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontStyle:"italic",margin:"0 0 40px",lineHeight:1.6}}>
             {copy.sub}
           </p>
 
           {/* CTAs */}
           <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",marginBottom:48}}>
-            <a href="/" style={{background:C.white,color:C.brand,padding:"13px 28px",borderRadius:2,fontSize:14,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>
+            <a href="/" style={{background:C.white,color:C.brand,padding:"13px 28px",borderRadius:2,fontSize:14,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>
               {copy.cta1} →
             </a>
             <a href={BOOKING} target="_blank" rel="noopener noreferrer"
-              style={{background:C.green,color:C.white,padding:"13px 28px",borderRadius:2,fontSize:14,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}>
+              style={{background:C.green,color:C.white,padding:"13px 28px",borderRadius:2,fontSize:14,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}>
               {copy.cta2} →
             </a>
           </div>
@@ -105,7 +105,7 @@ export default function NotFound(){
           </p>
           <div style={{display:"flex",gap:8,justifyContent:"center",flexWrap:"wrap"}}>
             {copy.links.map((l,i)=>(
-              <a key={i} href={l.href} style={{fontSize:13,color:"rgba(255,255,255,0.55)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none",padding:"6px 14px",border:"1px solid rgba(255,255,255,0.15)",borderRadius:2}}>
+              <a key={i} href={l.href} style={{fontSize:13,color:"rgba(255,255,255,0.55)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none",padding:"6px 14px",border:"1px solid rgba(255,255,255,0.15)",borderRadius:2}}>
                 {l.label}
               </a>
             ))}

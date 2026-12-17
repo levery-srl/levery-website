@@ -5,15 +5,15 @@ import { useState, useEffect } from "react";
 const C = {
   brand:      "#2D4059",
   brandMid:   "#3A5274",
-  green:      "#1E6B45",
-  greenMid:   "#2A8A58",
-  greenLight: "#E8F5EE",
-  sand:       "#F5F2EC",   // cream – hero, insights section bg
-  sandDark:   "#EDE9E1",   // darker cream – stats section bg
+  green:      "#2D4059",
+  greenMid:   "#3A5274",
+  greenLight: "#E8ECF2",
+  sand:       "#E2DBCE",   // cream – hero, insights section bg
+  sandDark:   "#E2DBCE",   // darker cream – stats section bg
   white:      "#FFFFFF",   // services, projects section bg
   ink:        "#1A1A1A",
   inkMid:     "#4A4A4A",
-  inkLight:   "#8A8A8A",
+  inkLight:   "#4F5663",
   rule:       "#E0DBD3",
   footerBg:   "#111820",   // near-black footer – darker than brand
 };
@@ -93,7 +93,7 @@ function GradientMesh({ parallax }) {
       {/* Right-side fade mask – protects left text */}
       <div style={{
         position:"absolute", inset:0, zIndex:2,
-        background:"linear-gradient(to right, #F5F2EC 28%, transparent 60%)"
+        background:"linear-gradient(to right, #E2DBCE 28%, transparent 60%)"
       }}/>
 
       {/* Blobs – muted, work on cream background */}
@@ -135,7 +135,7 @@ function CardHeader({ domain, name, height=130 }) {
       <div style={{ position:"absolute", top:0, right:0, width:36, height:36, borderBottom:`1.5px solid ${accent}`, borderLeft:`1.5px solid ${accent}`, opacity:0.35 }}/>
       {name && (
         <div style={{ position:"absolute", bottom:14, left:18 }}>
-          <span style={{ fontSize:16, fontFamily:"'Georgia',serif", letterSpacing:"0.02em", color:"rgba(255,255,255,0.9)", fontWeight:400 }}>{name}</span>
+          <span style={{ fontSize:16, fontFamily:"'Pagella','Georgia',serif", letterSpacing:"0.02em", color:"rgba(255,255,255,0.9)", fontWeight:400 }}>{name}</span>
         </div>
       )}
     </div>
@@ -157,7 +157,7 @@ const copy = {
       {value:"3",   label:"New products co-developed"},
       {value:"€700K+",label:"Direct R&D budget managed"},
       {value:"€15M+",label:"EU projects contributed to"},
-      {value:"50+",  label:"Peer-reviewed publications"},
+      {value:"75+",  label:"Peer-reviewed publications"},
     ],
     servicesTitle:"What we do",
     services:[
@@ -221,7 +221,7 @@ const copy = {
       {value:"3",   label:"Nuovi prodotti sviluppati insieme ai clienti"},
       {value:"€700K+",label:"Budget R&D gestito direttamente"},
       {value:"€15M+",label:"Progetti europei a cui abbiamo contribuito"},
-      {value:"50+",  label:"Pubblicazioni scientifiche"},
+      {value:"75+",  label:"Pubblicazioni scientifiche"},
     ],
     servicesTitle:"Cosa facciamo",
     services:[
@@ -305,14 +305,14 @@ export default function LeveryHomepage() {
     display:"flex", alignItems:"baseline", gap:14, marginBottom:10
   });
   const secNum  = (light) => ({ fontFamily:"monospace", fontSize:22, letterSpacing:"-0.01em", color:light?"rgba(255,255,255,0.35)":C.inkLight, flexShrink:0 });
-  const secTitle= (light) => ({ fontFamily:"'Georgia',serif", fontSize:22, fontWeight:400, letterSpacing:"-0.01em", color:light?C.white:C.ink, lineHeight:1 });
+  const secTitle= (light) => ({ fontFamily:"'Pagella','Georgia',serif", fontSize:22, fontWeight:400, letterSpacing:"-0.01em", color:light?C.white:C.ink, lineHeight:1 });
   const hr      = (light) => ({ border:"none", borderTop:`1px solid ${light?"rgba(255,255,255,0.08)":C.rule}`, margin:"0 0 44px" });
-  const allLink = (light) => ({ fontSize:13, color:light?"rgba(255,255,255,0.55)":C.brand, fontFamily:"'Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${light?"rgba(255,255,255,0.3)":C.brand}`, paddingBottom:1, letterSpacing:"0.04em" });
+  const allLink = (light) => ({ fontSize:13, color:light?"rgba(255,255,255,0.55)":C.brand, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${light?"rgba(255,255,255,0.3)":C.brand}`, paddingBottom:1, letterSpacing:"0.04em" });
   const inner   = { maxWidth:1200, margin:"0 auto", padding:"0 32px" };
   const secHdr  = { display:"flex", justifyContent:"space-between", alignItems:"flex-end", marginBottom:0 };
 
   return (
-    <div style={{ fontFamily:"'Georgia','Times New Roman',serif", color:C.ink, background:C.white, overflowX:"hidden" }}>
+    <div style={{ fontFamily:"'Pagella','Georgia','Times New Roman',serif", color:C.ink, background:C.white, overflowX:"hidden" }}>
       <style>{`
         *{box-sizing:border-box}body{margin:0}
         @media(max-width:900px){
@@ -342,14 +342,14 @@ export default function LeveryHomepage() {
           <a href="/" style={{textDecoration:"none",display:"flex",alignItems:"center",gap:9}}><img src="/logo-icon.svg" alt="" height="28" style={{display:"block"}}/><span style={{fontFamily:"'Gilmer Heavy',sans-serif",fontSize:19,color:"#fff",letterSpacing:"-0.01em",lineHeight:1,userSelect:"none"}}>Levery</span></a>
           <ul style={{display:"flex",gap:28,listStyle:"none",margin:0,padding:0}} className="l-nav-links">
             {[["Work","Lavori","/work"],["Products","Prodotti","/products"],["Insights","Insights","/insights"],["Impact","Impatto","/impact"],["Team","Team","/team"],["Contact","Contatti","/contact"]].map(([en,it,path])=>(
-              <li key={path}><a href={path} style={{color:"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",paddingBottom:2}}
+              <li key={path}><a href={path} style={{color:"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",paddingBottom:2}}
               >{lang==="it"?it:en}</a></li>
             ))}
           </ul>
           <div style={{display:"flex",alignItems:"center",gap:8}}>
             <button onClick={()=>{const nl=lang==="en"?"it":"en";setLang(nl);if(typeof localStorage!=="undefined")localStorage.setItem("levery_lang",nl)}} style={{background:"none",border:"1px solid rgba(255,255,255,0.2)",color:"rgba(255,255,255,0.55)",fontSize:11,fontFamily:"monospace",letterSpacing:"0.1em",padding:"4px 10px",borderRadius:2,cursor:"pointer"}}
             >{lang==="en"?"IT":"EN"}</button>
-            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{background:"#1E6B45",color:"#FFFFFF",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}
+            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{background:"#E2DBCE",color:"#2D4059",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}
               onClick={()=>track("cta_click",{source:"nav"})}
             >{lang==="it"?"Prenota una call":"Book a call"}</a>
           </div>
@@ -376,17 +376,17 @@ export default function LeveryHomepage() {
         <div style={{ maxWidth:1200, margin:"0 auto", padding:"clamp(96px, 13vh, 140px) 32px clamp(64px, 8vh, 100px)", width:"100%", position:"relative", zIndex:3 }}>
           <div style={{ maxWidth:780 }}>
             <span style={{ fontFamily:"monospace", fontSize:10, letterSpacing:"0.18em", color:C.inkLight, textTransform:"uppercase", marginBottom:22, display:"block" }}>{t.heroLabel}</span>
-            <h1 className="l-hero-h1" style={{ fontSize:"clamp(36px, 3.5vw, 52px)", fontWeight:400, color:C.ink, lineHeight:1.05, margin:"0 0 16px", fontFamily:"'Georgia','Times New Roman',serif" }}>
+            <h1 className="l-hero-h1" style={{ fontSize:"clamp(36px, 3.5vw, 52px)", fontWeight:400, color:C.ink, lineHeight:1.05, margin:"0 0 16px", fontFamily:"'Pagella','Georgia','Times New Roman',serif" }}>
               {t.heroH1a}<br/><span style={{ fontStyle:"italic", color:C.brand }}>{t.heroH1b}</span>
             </h1>
-            <p style={{ fontSize:16, color:C.inkMid, lineHeight:1.8, margin:"0 0 32px", fontFamily:"'Helvetica Neue',Arial,sans-serif", fontWeight:300 }}>{lang==="it" ? <>Affianchiamo produttori e imprese del settore costruzioni<br/>nello sviluppo di nuovi prodotti e processi, nei percorsi di sostenibilità e nell'accesso ai finanziamenti europei.</> : <>We work alongside manufacturers and construction companies<br/>in the development of new products and processes, in sustainability pathways and in access to European funding.</>}</p>
+            <p style={{ fontSize:16, color:C.inkMid, lineHeight:1.8, margin:"0 0 32px", fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", fontWeight:300 }}>{lang==="it" ? <>Affianchiamo produttori e imprese del settore costruzioni<br/>nello sviluppo di nuovi prodotti e processi, nei percorsi di sostenibilità e nell'accesso ai finanziamenti europei.</> : <>We work alongside manufacturers and construction companies<br/>in the development of new products and processes, in sustainability pathways and in access to European funding.</>}</p>
             <div style={{ display:"flex", alignItems:"center", gap:24, flexWrap:"wrap" }}>
-              <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{ background:C.brand, color:C.white, padding:"13px 28px", borderRadius:2, fontSize:15, fontFamily:"'Helvetica Neue',Arial,sans-serif", fontWeight:600, textDecoration:"none", display:"inline-block", transition:"all 0.2s" }}
+              <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{ background:C.brand, color:C.white, padding:"13px 28px", borderRadius:2, fontSize:15, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", fontWeight:600, textDecoration:"none", display:"inline-block", transition:"all 0.2s" }}
                 onMouseEnter={e=>{e.target.style.background=C.brandMid;e.target.style.transform="translateY(-2px)"}}
                 onMouseLeave={e=>{e.target.style.background=C.brand;e.target.style.transform="none"}}
                 onClick={()=>track("cta_click",{source:"hero"})}
               >{t.heroBtn}</a>
-              <a href="#services" style={{ color:C.inkLight, fontSize:13, fontFamily:"'Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${C.rule}`, paddingBottom:2 }}
+              <a href="#services" style={{ color:C.inkLight, fontSize:13, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${C.rule}`, paddingBottom:2 }}
                 onMouseEnter={e=>e.target.style.color=C.inkMid} onMouseLeave={e=>e.target.style.color=C.inkLight}
                 onClick={()=>track("hero_services_scroll")}
               >{t.heroLink}</a>
@@ -425,30 +425,30 @@ export default function LeveryHomepage() {
                     {/* TOP: label + title + desc + ifText */}
                     <div>
                       <span style={{ display:"inline-block", fontSize:10, fontFamily:"monospace", letterSpacing:"0.12em", color:accent, background:"rgba(255,255,255,0.07)", padding:"3px 9px", borderRadius:2, marginBottom:20, alignSelf:"flex-start", textTransform:"uppercase" }}>{label}</span>
-                      <h3 style={{ fontSize:21, fontWeight:400, color:C.white, margin:"0 0 14px", fontFamily:"'Georgia',serif", lineHeight:1.3 }}>{svc.title}</h3>
-                      <p style={{ fontSize:14, lineHeight:1.7, color:"rgba(255,255,255,0.62)", margin:"0 0 10px", fontFamily:"'Helvetica Neue',Arial,sans-serif" }}>{svc.desc}</p>
-                      <p style={{ fontSize:11, fontStyle:"italic", color:"rgba(255,255,255,0.32)", margin:0, fontFamily:"'Helvetica Neue',Arial,sans-serif", lineHeight:1.6 }}>{svc.ifText}</p>
+                      <h3 style={{ fontSize:21, fontWeight:400, color:C.white, margin:"0 0 14px", fontFamily:"'Pagella','Georgia',serif", lineHeight:1.3 }}>{svc.title}</h3>
+                      <p style={{ fontSize:14, lineHeight:1.7, color:"rgba(255,255,255,0.62)", margin:"0 0 10px", fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif" }}>{svc.desc}</p>
+                      <p style={{ fontSize:11, fontStyle:"italic", color:"rgba(255,255,255,0.32)", margin:0, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", lineHeight:1.6 }}>{svc.ifText}</p>
                     </div>
                     {/* BOTTOM: capabilities list + CTAs + secondary link */}
                     <div>
                       <ul style={{ listStyle:"none", padding:0, margin:"24px 0 20px" }}>
                         {svc.caps.map((cap,j)=>(
-                          <li key={j} style={{ fontSize:13, padding:"8px 0", borderTop:"1px solid rgba(255,255,255,0.08)", color:"rgba(255,255,255,0.72)", fontFamily:"'Helvetica Neue',Arial,sans-serif" }}>{cap}</li>
+                          <li key={j} style={{ fontSize:13, padding:"8px 0", borderTop:"1px solid rgba(255,255,255,0.08)", color:"rgba(255,255,255,0.72)", fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif" }}>{cap}</li>
                         ))}
                       </ul>
                       <div style={{ display:"flex", flexDirection:"column", gap:8, marginBottom:16 }}>
-                        <a href={svc.ctaHref} style={{ display:"inline-block", fontSize:12, fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em", padding:"10px 18px", borderRadius:2, textDecoration:"none", background:accent, color:bg, border:"none", transition:"all 0.2s", alignSelf:"flex-start", fontWeight:500 }}
+                        <a href={svc.ctaHref} style={{ display:"inline-block", fontSize:12, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em", padding:"10px 18px", borderRadius:2, textDecoration:"none", background:accent, color:bg, border:"none", transition:"all 0.2s", alignSelf:"flex-start", fontWeight:500 }}
                           onMouseEnter={e=>e.target.style.opacity="0.88"} onMouseLeave={e=>e.target.style.opacity="1"}
                           onClick={()=>track("service_cta_click",{service:svc.title,cta:svc.ctaHref})}
                         >{svc.ctaLink}</a>
                         {svc.ctaLink2 && (
-                          <a href={svc.ctaHref2} style={{ display:"inline-block", fontSize:12, fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em", padding:"10px 18px", borderRadius:2, textDecoration:"none", background:"rgba(255,255,255,0.08)", color:accent, border:`1px solid rgba(255,255,255,0.12)`, transition:"all 0.2s", alignSelf:"flex-start" }}
+                          <a href={svc.ctaHref2} style={{ display:"inline-block", fontSize:12, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em", padding:"10px 18px", borderRadius:2, textDecoration:"none", background:"rgba(255,255,255,0.08)", color:accent, border:`1px solid rgba(255,255,255,0.12)`, transition:"all 0.2s", alignSelf:"flex-start" }}
                             onMouseEnter={e=>e.target.style.background="rgba(255,255,255,0.14)"} onMouseLeave={e=>e.target.style.background="rgba(255,255,255,0.08)"}
                             onClick={()=>track("service_cta_click",{service:svc.title,cta:svc.ctaHref2})}
                           >{svc.ctaLink2}</a>
                         )}
                       </div>
-                      <a href={svc.href} style={{ display:"inline-block", fontSize:12, fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em", color:"rgba(255,255,255,0.4)", textDecoration:"none", borderBottom:"1px solid rgba(255,255,255,0.15)", paddingBottom:1 }}
+                      <a href={svc.href} style={{ display:"inline-block", fontSize:12, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em", color:"rgba(255,255,255,0.4)", textDecoration:"none", borderBottom:"1px solid rgba(255,255,255,0.15)", paddingBottom:1 }}
                         onMouseEnter={e=>e.target.style.color="rgba(255,255,255,0.7)"} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,0.4)"}
                         onClick={()=>track("service_projects_link",{service:svc.title})}
                       >{svc.link}</a>
@@ -462,8 +462,8 @@ export default function LeveryHomepage() {
           {t.fundingBand && (
             <div style={{ background:C.sandDark, borderTop:`1px solid ${C.rule}`, borderBottom:`1px solid ${C.rule}`, padding:"28px 32px" }}>
               <div style={{ maxWidth:1200, margin:"0 auto", width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:16 }}>
-                <p style={{ fontSize:14, color:C.inkMid, fontFamily:"'Helvetica Neue',Arial,sans-serif", lineHeight:1.6, margin:0, maxWidth:680 }}>{t.fundingBand.text}</p>
-                <a href={t.fundingBand.href} style={{ fontSize:13, color:C.brand, fontFamily:"'Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${C.brand}`, paddingBottom:1, whiteSpace:"nowrap" }}
+                <p style={{ fontSize:14, color:C.inkMid, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", lineHeight:1.6, margin:0, maxWidth:680 }}>{t.fundingBand.text}</p>
+                <a href={t.fundingBand.href} style={{ fontSize:13, color:C.brand, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${C.brand}`, paddingBottom:1, whiteSpace:"nowrap" }}
                   onMouseEnter={e=>e.target.style.opacity="0.7"} onMouseLeave={e=>e.target.style.opacity="1"}
                   onClick={()=>track("funding_band_click")}
                 >{t.fundingBand.link}</a>
@@ -488,7 +488,7 @@ export default function LeveryHomepage() {
               </div>
               <div style={{ width:1, height:36, background:"#C8DFE8", flexShrink:0 }} />
               {/* Description */}
-              <p style={{ fontSize:13, color:"#2A3A44", fontFamily:"'Helvetica Neue',Arial,sans-serif", lineHeight:1.55, margin:0, flex:1, minWidth:220 }}>
+              <p style={{ fontSize:13, color:"#2A3A44", fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", lineHeight:1.55, margin:0, flex:1, minWidth:220 }}>
                 {lang==="it"
                   ? <>Fondata nel 2026, BEA è il network europeo di riferimento per l'involucro edilizio. <strong>Essere soci fondatori significa portare al tuo progetto una rete selezionata di esperti europei, con servizi di consulenza, test e formazione progettati ad hoc.</strong> Alessandro Pracucci guida il comitato servizi per PMI e industria.</>
                   : <>Founded in 2026, BEA is Europe's leading network for building envelope expertise. <strong>As a founding member, Levery brings to your project a curated network of European specialists, with consulting, testing and training services designed around your needs.</strong> Alessandro Pracucci chairs the SME and industry services committee.</>
@@ -497,13 +497,13 @@ export default function LeveryHomepage() {
               {/* CTA column */}
               <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-start", gap:10, flexShrink:0 }}>
                 <a href="/contact?topic=bea-screening"
-                  style={{ display:"inline-block", background:C.brand, color:"#fff", padding:"10px 20px", borderRadius:2, fontSize:12, fontFamily:"'Helvetica Neue',Arial,sans-serif", fontWeight:600, textDecoration:"none", whiteSpace:"nowrap" }}
+                  style={{ display:"inline-block", background:C.brand, color:"#fff", padding:"10px 20px", borderRadius:2, fontSize:12, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", fontWeight:600, textDecoration:"none", whiteSpace:"nowrap" }}
                   onClick={()=>track("bea_network_click")}
                 >
                   {lang==="it" ? "Accedi alla rete →" : "Access the network →"}
                 </a>
                 <a href="https://www.buildingenvelopealliance.eu/" target="_blank" rel="noopener noreferrer"
-                  style={{ fontSize:11, color:C.brand, fontFamily:"'Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${C.brand}`, paddingBottom:1, whiteSpace:"nowrap" }}
+                  style={{ fontSize:11, color:C.brand, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", textDecoration:"none", borderBottom:`1px solid ${C.brand}`, paddingBottom:1, whiteSpace:"nowrap" }}
                 >
                   {lang==="it" ? "Chi è BEA ↗" : "About BEA ↗"}
                 </a>
@@ -521,8 +521,8 @@ export default function LeveryHomepage() {
         <div style={{ maxWidth:1200, margin:"0 auto", padding:"0 32px", display:"grid", gridTemplateColumns:"repeat(4,1fr)" }} className="l-stats-grid">
           {(t.stats||[]).map((s,i)=>(
             <div key={i} style={{ padding:"32px 24px", borderRight:i<3?`1px solid ${C.rule}`:"none" }}>
-              <span style={{ fontSize:36, fontWeight:200, letterSpacing:0, color:C.brand, display:"block", fontFamily:"'Georgia',serif", lineHeight:1 }}>{s.value}</span>
-              <span style={{ fontSize:12, color:C.inkLight, fontFamily:"'Helvetica Neue',Arial,sans-serif", marginTop:7, display:"block", letterSpacing:"0.03em" }}>{s.label}</span>
+              <span style={{ fontSize:36, fontWeight:200, letterSpacing:0, color:C.brand, display:"block", fontFamily:"'Pagella','Georgia',serif", lineHeight:1 }}>{s.value}</span>
+              <span style={{ fontSize:12, color:C.inkLight, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", marginTop:7, display:"block", letterSpacing:"0.03em" }}>{s.label}</span>
             </div>
           ))}
         </div>
@@ -537,13 +537,13 @@ export default function LeveryHomepage() {
               <span style={secTitle()}>{t.clientsTitle}</span>
             </div>
           </div>
-          <p style={{fontSize:16,color:C.inkMid,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontStyle:"italic",margin:"8px 0 32px",maxWidth:560,lineHeight:1.6}}>{t.clientsSub}</p>
+          <p style={{fontSize:16,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontStyle:"italic",margin:"8px 0 32px",maxWidth:560,lineHeight:1.6}}>{t.clientsSub}</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}} className="l-clients-grid">
             {(t.clients||[]).map((cl,i)=>(
-              <div key={i} style={{padding:"24px 20px",border:`1px solid ${C.rule}`,borderRadius:2,background:C.sand}}>
+              <div key={i} style={{padding:"24px 20px",border:`1px solid ${C.rule}`,borderRadius:2,background:C.white}}>
                 <span style={{fontSize:28,color:C.green,display:"block",marginBottom:14}}>{cl.icon}</span>
-                <p style={{fontSize:18,fontWeight:400,color:C.ink,fontFamily:"'Georgia',serif",margin:"0 0 10px",lineHeight:1.25}}>{cl.sector}</p>
-                <p style={{fontSize:14,color:C.inkMid,fontFamily:"'Helvetica Neue',Arial,sans-serif",lineHeight:1.65,margin:0}}>{cl.desc}</p>
+                <p style={{fontSize:18,fontWeight:400,color:C.ink,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 10px",lineHeight:1.25}}>{cl.sector}</p>
+                <p style={{fontSize:14,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",lineHeight:1.65,margin:0}}>{cl.desc}</p>
               </div>
             ))}
           </div>
@@ -576,14 +576,14 @@ export default function LeveryHomepage() {
                       <span style={{ display:"inline-block", fontSize:10, fontFamily:"monospace", letterSpacing:"0.1em", padding:"3px 8px", borderRadius:2, textTransform:"uppercase", background:active?C.greenLight:"#EBEBEB", color:active?C.green:C.inkLight }}>{p.status}</span>
                       <span style={{ fontSize:10, fontFamily:"monospace", color:C.inkLight, letterSpacing:"0.04em", textAlign:"right", lineHeight:1.5 }}>{p.fund}</span>
                     </div>
-                    <h3 style={{ fontSize:20, fontWeight:400, color:C.ink, margin:0, fontFamily:"'Georgia',serif", lineHeight:1.2 }}>{p.name}</h3>
-                    <p style={{ fontSize:14, color:C.inkMid, lineHeight:1.7, fontFamily:"'Helvetica Neue',Arial,sans-serif", margin:0, flexGrow:1 }}>{p.desc}</p>
+                    <h3 style={{ fontSize:20, fontWeight:400, color:C.ink, margin:0, fontFamily:"'Pagella','Georgia',serif", lineHeight:1.2 }}>{p.name}</h3>
+                    <p style={{ fontSize:14, color:C.inkMid, lineHeight:1.7, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", margin:0, flexGrow:1 }}>{p.desc}</p>
                     <div style={{ display:"flex", flexWrap:"wrap", gap:5 }}>
                       {p.tags.slice(0,3).map((tag,j)=>(
-                        <span key={j} style={{ fontSize:11, fontFamily:"'Helvetica Neue',Arial,sans-serif", padding:"3px 9px", border:`1px solid ${C.rule}`, borderRadius:2, color:C.inkMid, background:C.sand }}>{tag}</span>
+                        <span key={j} style={{ fontSize:11, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", padding:"3px 9px", border:`1px solid ${C.rule}`, borderRadius:2, color:C.inkMid, background:C.sand }}>{tag}</span>
                       ))}
                     </div>
-                    <a href={`/work/${p.slug||p.name.toLowerCase().split(".").join("-")}`} style={{ fontSize:12, color:C.green, fontFamily:"'Helvetica Neue',Arial,sans-serif", textDecoration:"none", letterSpacing:"0.03em" }}
+                    <a href={`/work/${p.slug||p.name.toLowerCase().split(".").join("-")}`} style={{ fontSize:12, color:C.green, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", textDecoration:"none", letterSpacing:"0.03em" }}
                       onClick={()=>track("project_view",{project:p.name})}
                     >
                       {lang==="en"?"View project →":"Vedi progetto →"}
@@ -597,7 +597,7 @@ export default function LeveryHomepage() {
       </div>
 
       {/* ── INSIGHTS ── */}
-      <div style={{ background:C.sand, padding:"88px 0" }}>
+      <div style={{ background:C.white, padding:"88px 0" }}>
         <div style={inner}>
           <div style={secHdr}>
             <div style={secLab()}>
@@ -623,13 +623,13 @@ export default function LeveryHomepage() {
                   {/* Content */}
                   <div style={{ padding:"22px 24px", display:"flex", flexDirection:"column", gap:8 }}>
                     <span style={{ display:"inline-block", fontSize:10, fontFamily:"monospace", letterSpacing:"0.1em", padding:"2px 8px", borderRadius:2, background:C.sand, color:ins.domain.bg, width:"fit-content", border:`1px solid ${C.rule}` }}>{ins.series}</span>
-                    <p style={{ fontSize:16, fontWeight:400, color:C.ink, fontFamily:"'Georgia',serif", lineHeight:1.4, margin:0 }}>{ins.title}</p>
-                    <p style={{ fontSize:13, color:C.inkLight, fontFamily:"'Helvetica Neue',Arial,sans-serif", lineHeight:1.6, margin:0 }}>{ins.excerpt}</p>
+                    <p style={{ fontSize:16, fontWeight:400, color:C.ink, fontFamily:"'Pagella','Georgia',serif", lineHeight:1.4, margin:0 }}>{ins.title}</p>
+                    <p style={{ fontSize:13, color:C.inkLight, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", lineHeight:1.6, margin:0 }}>{ins.excerpt}</p>
                   </div>
                   {/* Date + arrow */}
                   <div style={{ padding:"22px 24px", display:"flex", flexDirection:"column", alignItems:"flex-end", justifyContent:"space-between" }}>
                     <span style={{ fontSize:11, fontFamily:"monospace", color:C.inkLight, letterSpacing:"0.05em", whiteSpace:"nowrap" }}>{ins.date}</span>
-                    <span style={{ fontSize:20, color:C.brand, fontFamily:"'Georgia',serif" }}>→</span>
+                    <span style={{ fontSize:20, color:C.brand, fontFamily:"'Pagella','Georgia',serif" }}>→</span>
                   </div>
                 </div>
               </a>
@@ -643,13 +643,13 @@ export default function LeveryHomepage() {
       <div style={{background:"#111820",borderTop:"1px solid rgba(255,255,255,0.08)",padding:"56px 0"}}>
         <div style={{maxWidth:520,margin:"0 auto",padding:"0 32px",textAlign:"center"}}>
           <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.16em",color:"rgba(255,255,255,0.25)",textTransform:"uppercase",margin:"0 0 10px"}}>{lang==="it"?"Rimani aggiornato":"Stay informed"}</p>
-          <p style={{fontSize:20,fontWeight:400,color:"rgba(255,255,255,0.85)",fontFamily:"'Georgia',serif",margin:"0 0 8px",lineHeight:1.4,whiteSpace:"pre-line"}}>{lang==="it"?"Una email al mese.\nNotizie R&D e innovazione per il settore delle costruzioni.":"One email per month.\nR&D and innovation news for the construction industry."}</p>
-          <p style={{fontSize:12,color:"rgba(255,255,255,0.3)",fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{lang==="it"?"Niente spam. Cancellazione in qualsiasi momento.":"No spam. Unsubscribe at any time."}</p>
+          <p style={{fontSize:20,fontWeight:400,color:"rgba(255,255,255,0.85)",fontFamily:"'Pagella','Georgia',serif",margin:"0 0 8px",lineHeight:1.4,whiteSpace:"pre-line"}}>{lang==="it"?"Una email al mese.\nNotizie R&D e innovazione per il settore delle costruzioni.":"One email per month.\nR&D and innovation news for the construction industry."}</p>
+          <p style={{fontSize:12,color:"rgba(255,255,255,0.3)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>{lang==="it"?"Niente spam. Cancellazione in qualsiasi momento.":"No spam. Unsubscribe at any time."}</p>
           <div style={{display:"flex",gap:8,maxWidth:400,margin:"0 auto"}}>
             <input type="email" id="nl-home" placeholder={lang==="it"?"La tua email aziendale":"Your work email"}
-              style={{flex:1,padding:"12px 14px",borderRadius:2,border:"1px solid rgba(255,255,255,0.15)",background:"rgba(255,255,255,0.06)",color:"#fff",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",outline:"none"}}/>
+              style={{flex:1,padding:"12px 14px",borderRadius:2,border:"1px solid rgba(255,255,255,0.15)",background:"rgba(255,255,255,0.06)",color:"#fff",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",outline:"none"}}/>
             <button
-              style={{background:"#1E6B45",color:"#fff",padding:"12px 20px",borderRadius:2,border:"none",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,cursor:"pointer",whiteSpace:"nowrap"}}
+              style={{background:"#E2DBCE",color:"#2D4059",padding:"12px 20px",borderRadius:2,border:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,cursor:"pointer",whiteSpace:"nowrap"}}
               onClick={async()=>{
                 const el=document.getElementById("nl-home");
                 if(!el||!el.value)return;
@@ -675,28 +675,28 @@ export default function LeveryHomepage() {
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px 32px",display:"grid",gridTemplateColumns:"2fr 1fr 1.4fr",gap:56,borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
           <div>
             <img src="/logo-color.svg" alt="Levery" height="72" style={{display:"block"}}/>
-            <p style={{fontSize:14,color:"rgba(255,255,255,0.3)",fontFamily:"'Georgia',serif",fontStyle:"italic",lineHeight:1.7,marginTop:14}}>{lang==="it"?"R&D specializzato, costruito intorno al tuo team.":"Specialist R&D, built around your team."}</p>
+            <p style={{fontSize:14,color:"rgba(255,255,255,0.3)",fontFamily:"'Pagella','Georgia',serif",fontStyle:"italic",lineHeight:1.7,marginTop:14}}>{lang==="it"?"R&D specializzato, costruito intorno al tuo team.":"Specialist R&D, built around your team."}</p>
             <div style={{display:"flex",gap:8,marginTop:16,flexWrap:"wrap"}}>
               <a href="/impact" style={{display:"inline-flex",alignItems:"center",gap:6,textDecoration:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:2,padding:"4px 10px"}}>
                 <span style={{fontSize:9,color:"#A8E6CF",fontFamily:"monospace"}}>⬡</span>
-                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Società Benefit · Il nostro impatto →":"Società Benefit · Our impact →"}</span>
+                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Società Benefit · Il nostro impatto →":"Società Benefit · Our impact →"}</span>
               </a>
               <a href="https://www.buildingenvelopealliance.eu/" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,textDecoration:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:2,padding:"4px 10px"}}>
                 <span style={{fontSize:9,color:"#7EC8E3",fontFamily:"monospace"}}>◈</span>
-                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Socio fondatore BEA →":"Founding member of BEA →"}</span>
+                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Socio fondatore BEA →":"Founding member of BEA →"}</span>
               </a>
             </div>
           </div>
           <div>
             <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.14em",color:"rgba(255,255,255,0.18)",textTransform:"uppercase",marginBottom:14}}>Legal</p>
-            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Helvetica Neue',Arial,sans-serif",marginBottom:9}}>Via Pisino 66, 47814 Bellaria Igea Marina (RN)</span>
-            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Helvetica Neue',Arial,sans-serif",marginBottom:9}}>VAT 04730050400</span>
-            <a href="/privacy" style={{display:"block",fontSize:12,color:"rgba(255,255,255,0.45)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Privacy & Cookie Policy</a>
+            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginBottom:9}}>Via Pisino 66, 47814 Bellaria Igea Marina (RN)</span>
+            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginBottom:9}}>VAT 04730050400</span>
+            <a href="/privacy" style={{display:"block",fontSize:12,color:"rgba(255,255,255,0.45)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Privacy & Cookie Policy</a>
           </div>
           <div>
             <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.14em",color:"rgba(255,255,255,0.18)",textTransform:"uppercase",marginBottom:14}}>Contact</p>
-            <a href="mailto:info@levery.it" style={{display:"block",fontSize:13,color:"rgba(255,255,255,0.45)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none",marginBottom:9}}>info@levery.it</a>
-            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:13,color:"#A8E6CF",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Book a call →</a>
+            <a href="mailto:info@levery.it" style={{display:"block",fontSize:13,color:"rgba(255,255,255,0.45)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none",marginBottom:9}}>info@levery.it</a>
+            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:13,color:"#A8E6CF",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Book a call →</a>
           </div>
         </div>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"16px 32px"}}>
@@ -706,7 +706,7 @@ export default function LeveryHomepage() {
 
       {/* MOBILE STICKY */}
       <div className="l-mobile-cta" style={{ display:"none", position:"fixed", bottom:0, left:0, right:0, zIndex:200, padding:"12px 16px", background:C.white, borderTop:`1px solid ${C.rule}`, boxShadow:"0 -4px 16px rgba(0,0,0,0.08)" }}>
-        <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{ display:"block", width:"100%", textAlign:"center", background:C.green, color:C.white, padding:"14px", borderRadius:2, fontSize:15, fontFamily:"'Helvetica Neue',Arial,sans-serif", fontWeight:600, textDecoration:"none" }}
+        <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{ display:"block", width:"100%", textAlign:"center", background:C.green, color:C.white, padding:"14px", borderRadius:2, fontSize:15, fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif", fontWeight:600, textDecoration:"none" }}
           onClick={()=>track("cta_click",{source:"mobile_sticky"})}
         >
           {t.bookCTA} →

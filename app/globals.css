@@ -8,3 +8,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
+
+@font-face { font-family:'Lato'; src:url('/fonts/Lato-300-normal.woff2') format('woff2'); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:'Lato'; src:url('/fonts/Lato-400-normal.woff2') format('woff2'); font-weight:400 500; font-style:normal; font-display:swap; }
+@font-face { font-family:'Lato'; src:url('/fonts/Lato-400-italic.woff2') format('woff2'); font-weight:300 500; font-style:italic; font-display:swap; }
+@font-face { font-family:'Lato'; src:url('/fonts/Lato-700-normal.woff2') format('woff2'); font-weight:600 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Pagella'; src:url('/fonts/Pagella-regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Pagella'; src:url('/fonts/Pagella-italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:'Pagella'; src:url('/fonts/Pagella-bold.woff2') format('woff2'); font-weight:600 700; font-style:normal; font-display:swap; }

@@ -1,8 +1,8 @@
 'use client'
 import { useState, useEffect } from "react";
 
-const C={brand:"#2D4059",green:"#1E6B45",white:"#FFFFFF",sand:"#F5F2EC",
-  ink:"#1A1A1A",inkMid:"#4A4A4A",inkLight:"#8A8A8A",rule:"#E0DBD3"};
+const C={brand:"#2D4059",green:"#2D4059",white:"#FFFFFF",sand:"#E2DBCE",
+  ink:"#1A1A1A",inkMid:"#4A4A4A",inkLight:"#4F5663",rule:"#E0DBD3"};
 const DOMAIN={
   digital:{bg:"#1C2D40",accent:"#7EC8E3",label:"R&D"},
   green:{bg:"#1A3D2B",accent:"#A8E6CF",label:"ECO"},
@@ -216,14 +216,14 @@ function NavBar({lang,setLang}){
         <a href="/" style={{textDecoration:"none",display:"flex",alignItems:"center",gap:9}}><img src="/logo-icon.svg" alt="" height="28" style={{display:"block"}}/><span style={{fontFamily:"'Gilmer Heavy',sans-serif",fontSize:19,color:"#fff",letterSpacing:"-0.01em",lineHeight:1,userSelect:"none"}}>Levery</span></a>
         <ul style={{display:"flex",gap:28,listStyle:"none",margin:0,padding:0}} className="l-nav-links">
           {[["Work","Lavori","/work"],["Products","Prodotti","/products"],["Insights","Insights","/insights"],["Impact","Impatto","/impact"],["Team","Team","/team"],["Contact","Contatti","/contact"]].map(([en,it,path])=>(
-            <li key={path}><a href={path} style={{color:path==="/insights"?"#fff":"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",borderBottom:path==="/insights"?"1px solid rgba(255,255,255,0.35)":"none",paddingBottom:2}}
+            <li key={path}><a href={path} style={{color:path==="/insights"?"#fff":"rgba(255,255,255,0.72)",textDecoration:"none",fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",borderBottom:path==="/insights"?"1px solid rgba(255,255,255,0.35)":"none",paddingBottom:2}}
             >{lang==="it"?it:en}</a></li>
           ))}
         </ul>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <button onClick={()=>{const nl=lang==="en"?"it":"en";setLang(nl);if(typeof localStorage!=="undefined")localStorage.setItem("levery_lang",nl)}} style={{background:"none",border:"1px solid rgba(255,255,255,0.2)",color:"rgba(255,255,255,0.55)",fontSize:11,fontFamily:"monospace",letterSpacing:"0.1em",padding:"4px 10px",borderRadius:2,cursor:"pointer"}}
           >{lang==="en"?"IT":"EN"}</button>
-          <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{background:"#1E6B45",color:"#FFFFFF",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}
+          <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{background:"#E2DBCE",color:"#2D4059",padding:"9px 20px",borderRadius:2,fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,textDecoration:"none"}}
           >{lang==="it"?"Prenota una call":"Book a call"}</a>
         </div>
       </div>
@@ -250,9 +250,9 @@ function ArticleCard({a,lang}){
       </div>
       <div style={{padding:"18px 20px 22px"}}>
         <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.1em",color:C.inkLight,margin:"0 0 8px"}}>{a.series} · {a.date} · By {a.author}</p>
-        <h3 style={{fontSize:16,fontWeight:400,color:C.ink,margin:"0 0 10px",fontFamily:"'Georgia',serif",lineHeight:1.35}}>{lang==="it"&&a.titleIt?a.titleIt:a.title}</h3>
-        <p style={{fontSize:13,color:C.inkMid,lineHeight:1.65,fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 14px"}}>{lang==="it"&&a.excerptIt?a.excerptIt:a.excerpt}</p>
-        <span style={{fontSize:12,color:C.green,fontFamily:"'Helvetica Neue',Arial,sans-serif"}}>{lang==="it"?"Leggi →":"Read →"}</span>
+        <h3 style={{fontSize:16,fontWeight:400,color:C.ink,margin:"0 0 10px",fontFamily:"'Pagella','Georgia',serif",lineHeight:1.35}}>{lang==="it"&&a.titleIt?a.titleIt:a.title}</h3>
+        <p style={{fontSize:13,color:C.inkMid,lineHeight:1.65,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 14px"}}>{lang==="it"&&a.excerptIt?a.excerptIt:a.excerpt}</p>
+        <span style={{fontSize:12,color:C.green,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif"}}>{lang==="it"?"Leggi →":"Read →"}</span>
       </div>
     </a>
   );
@@ -261,8 +261,8 @@ function ArticleCard({a,lang}){
 function PubCard({p}){
   const [hov,setHov]=useState(false);
   const isOA=p.open;
-  const heroBg=isOA?"linear-gradient(135deg,#1A3D2B,#0F2D1E)":"linear-gradient(135deg,#1C2D40,#2D4059)";
-  const accent=isOA?"#A8E6CF":"#7EC8E3";
+  const heroBg="linear-gradient(135deg,#2D4059,#1C2D40)";
+  const accent=isOA?"#E2DBCE":"#7EC8E3";
   const accLabel=isOA?"OPEN ACCESS":"PEER REVIEWED";
   return(
     <a href={p.url} target="_blank" rel="noopener noreferrer"
@@ -280,8 +280,8 @@ function PubCard({p}){
       </div>
       <div style={{padding:"16px 18px 20px"}}>
         <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.1em",color:C.inkLight,margin:"0 0 8px"}}>{p.journal}{p.volume?` · ${p.volume}`:""}{p.note?` · ${p.note}`:""}</p>
-        <h3 style={{fontSize:15,fontWeight:400,color:C.ink,margin:"0 0 8px",fontFamily:"'Georgia',serif",lineHeight:1.35}}>{p.title}</h3>
-        <p style={{fontSize:11,color:C.inkLight,fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 12px",lineHeight:1.5}}>{p.authors}</p>
+        <h3 style={{fontSize:15,fontWeight:400,color:C.ink,margin:"0 0 8px",fontFamily:"'Pagella','Georgia',serif",lineHeight:1.35}}>{p.title}</h3>
+        <p style={{fontSize:11,color:C.inkLight,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 12px",lineHeight:1.5}}>{p.authors}</p>
         <span style={{fontSize:11,color:C.green,fontFamily:"monospace",letterSpacing:"0.04em"}}>DOI: {p.doi} ↗</span>
       </div>
     </a>
@@ -306,9 +306,9 @@ function PressCard({p}){
       </div>
       <div style={{padding:"16px 18px 20px"}}>
         <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.1em",color:C.inkLight,margin:"0 0 8px"}}>{p.source} · {p.date}</p>
-        <h3 style={{fontSize:15,fontWeight:400,color:C.ink,margin:"0 0 10px",fontFamily:"'Georgia',serif",lineHeight:1.35}}>{p.title}</h3>
-        <p style={{fontSize:12,color:C.inkMid,lineHeight:1.65,fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 12px"}}>{p.excerpt}</p>
-        <span style={{fontSize:12,color:C.green,fontFamily:"'Helvetica Neue',Arial,sans-serif"}}>Read article ↗</span>
+        <h3 style={{fontSize:15,fontWeight:400,color:C.ink,margin:"0 0 10px",fontFamily:"'Pagella','Georgia',serif",lineHeight:1.35}}>{p.title}</h3>
+        <p style={{fontSize:12,color:C.inkMid,lineHeight:1.65,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 12px"}}>{p.excerpt}</p>
+        <span style={{fontSize:12,color:C.green,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif"}}>Read article ↗</span>
       </div>
     </a>
   );
@@ -329,7 +329,7 @@ export default function InsightsPage(){
   const filtered=filter==="all"?ARTICLES:ARTICLES.filter(a=>a.domain===filter||a.series.toLowerCase().includes(filter));
 
   const TabBtn=({id,label})=>(
-    <button onClick={()=>setTab(id)} style={{fontSize:13,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:500,padding:"9px 22px",borderRadius:2,cursor:"pointer",transition:"all 0.2s",
+    <button onClick={()=>setTab(id)} style={{fontSize:13,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:500,padding:"9px 22px",borderRadius:2,cursor:"pointer",transition:"all 0.2s",
       border:"1px solid",
       borderColor:tab===id?"#fff":"rgba(255,255,255,0.35)",
       background:tab===id?"#fff":"transparent",
@@ -339,7 +339,7 @@ export default function InsightsPage(){
   );
 
   return(
-    <div style={{fontFamily:"'Georgia','Times New Roman',serif",color:C.ink,background:C.white,overflowX:"hidden"}}>
+    <div style={{fontFamily:"'Pagella','Georgia','Times New Roman',serif",color:C.ink,background:C.white,overflowX:"hidden"}}>
       <style>{`*{box-sizing:border-box}body{margin:0}@media(max-width:900px){.l-nav-links{display:none!important}.l-grid{grid-template-columns:1fr!important}}`}</style>
       <NavBar lang={lang} setLang={setLang}/>
 
@@ -353,8 +353,8 @@ export default function InsightsPage(){
             <span style={{fontFamily:"monospace",fontSize:22,color:"rgba(255,255,255,0.15)",letterSpacing:"-0.02em"}}>03</span>
             <span style={{fontSize:9,fontFamily:"monospace",letterSpacing:"0.18em",color:"rgba(255,255,255,0.3)",textTransform:"uppercase"}}>Insights</span>
           </div>
-          <h1 style={{fontSize:"clamp(36px,3.5vw,52px)",fontWeight:400,color:C.white,margin:"0 0 14px",fontFamily:"'Georgia',serif",lineHeight:1.05}}>{lang==="it"?"Insights":"Insights"}</h1>
-          <p style={{fontSize:16,color:"rgba(255,255,255,0.48)",margin:"0 0 32px",fontFamily:"'Helvetica Neue',Arial,sans-serif",fontStyle:"italic",maxWidth:520,lineHeight:1.7}}>{lang==="it"?"Analisi di settore, recensioni di prodotti e prospettive R&D su costruzione digitale, sostenibilità e finanziamenti europei.":"Sector analysis, product reviews and R&D perspectives on digital construction, sustainability and EU funding."}</p>
+          <h1 style={{fontSize:"clamp(36px,3.5vw,52px)",fontWeight:400,color:C.white,margin:"0 0 14px",fontFamily:"'Pagella','Georgia',serif",lineHeight:1.05}}>{lang==="it"?"Insights":"Insights"}</h1>
+          <p style={{fontSize:16,color:"rgba(255,255,255,0.48)",margin:"0 0 32px",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontStyle:"italic",maxWidth:520,lineHeight:1.7}}>{lang==="it"?"Analisi di settore, recensioni di prodotti e prospettive R&D su costruzione digitale, sostenibilità e finanziamenti europei.":"Sector analysis, product reviews and R&D perspectives on digital construction, sustainability and EU funding."}</p>
 
           {/* TABS */}
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
@@ -389,7 +389,7 @@ export default function InsightsPage(){
       {tab==="publications"&&(
         <div style={{background:C.white,padding:"40px 0 96px"}}>
           <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
-            <p style={{fontSize:14,color:C.inkLight,fontFamily:"'Helvetica Neue',Arial,sans-serif",lineHeight:1.7,margin:"0 0 32px",maxWidth:640}}>
+            <p style={{fontSize:14,color:C.inkLight,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",lineHeight:1.7,margin:"0 0 32px",maxWidth:640}}>
               Peer-reviewed scientific publications by the Levery team. Open access articles are freely available at the linked DOI.
             </p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}} className="l-grid">
@@ -403,7 +403,7 @@ export default function InsightsPage(){
       {tab==="press"&&(
         <div style={{background:C.white,padding:"40px 0 96px"}}>
           <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
-            <p style={{fontSize:14,color:C.inkLight,fontFamily:"'Helvetica Neue',Arial,sans-serif",lineHeight:1.7,margin:"0 0 32px",maxWidth:640}}>
+            <p style={{fontSize:14,color:C.inkLight,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",lineHeight:1.7,margin:"0 0 32px",maxWidth:640}}>
               External media coverage and press mentions of Levery, its research and products.
             </p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}} className="l-grid">
@@ -414,11 +414,11 @@ export default function InsightsPage(){
       )}
 
       {/* CTA */}
-      <div style={{background:C.green,padding:"64px 0"}}>
+      <div style={{background:"#E2DBCE",padding:"64px 0"}}>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px",textAlign:"center"}}>
-          <h2 style={{fontSize:28,fontWeight:400,color:C.white,fontFamily:"'Georgia',serif",margin:"0 0 12px"}}>Want R&D insights tailored to your sector?</h2>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",fontFamily:"'Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>Book a call and we will walk you through what is relevant for your business.</p>
-          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:C.white,color:C.green,padding:"13px 32px",borderRadius:2,fontSize:15,fontFamily:"'Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>Book a call →</a>
+          <h2 style={{fontSize:28,fontWeight:400,color:C.brand,fontFamily:"'Pagella','Georgia',serif",margin:"0 0 12px"}}>Want R&D insights tailored to your sector?</h2>
+          <p style={{fontSize:15,color:C.inkMid,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",margin:"0 0 28px"}}>Book a call and we will walk you through what is relevant for your business.</p>
+          <a href={BOOKING} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:C.brand,color:C.white,padding:"13px 32px",borderRadius:2,fontSize:15,fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",fontWeight:600,textDecoration:"none"}}>Book a call →</a>
         </div>
       </div>
 
@@ -426,28 +426,28 @@ export default function InsightsPage(){
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px 32px",display:"grid",gridTemplateColumns:"2fr 1fr 1.4fr",gap:56,borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
           <div>
             <img src="/logo-color.svg" alt="Levery" height="72" style={{display:"block"}}/>
-            <p style={{fontSize:14,color:"rgba(255,255,255,0.3)",fontFamily:"'Georgia',serif",fontStyle:"italic",lineHeight:1.7,marginTop:14}}>{lang==="it"?"R&D specializzato, costruito intorno al tuo team.":"Specialist R&D, built around your team."}</p>
+            <p style={{fontSize:14,color:"rgba(255,255,255,0.3)",fontFamily:"'Pagella','Georgia',serif",fontStyle:"italic",lineHeight:1.7,marginTop:14}}>{lang==="it"?"R&D specializzato, costruito intorno al tuo team.":"Specialist R&D, built around your team."}</p>
             <div style={{display:"flex",gap:8,marginTop:16,flexWrap:"wrap"}}>
               <a href="/impact" style={{display:"inline-flex",alignItems:"center",gap:6,textDecoration:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:2,padding:"4px 10px"}}>
                 <span style={{fontSize:9,color:"#A8E6CF",fontFamily:"monospace"}}>⬡</span>
-                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Società Benefit · Il nostro impatto →":"Società Benefit · Our impact →"}</span>
+                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Società Benefit · Il nostro impatto →":"Società Benefit · Our impact →"}</span>
               </a>
               <a href="https://www.buildingenvelopealliance.eu/" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,textDecoration:"none",border:"1px solid rgba(255,255,255,0.12)",borderRadius:2,padding:"4px 10px"}}>
                 <span style={{fontSize:9,color:"#7EC8E3",fontFamily:"monospace"}}>◈</span>
-                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Socio fondatore BEA →":"Founding member of BEA →"}</span>
+                <span style={{fontSize:10,color:"rgba(255,255,255,0.35)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",letterSpacing:"0.06em"}}>{lang==="it"?"Socio fondatore BEA →":"Founding member of BEA →"}</span>
               </a>
             </div>
           </div>
           <div>
             <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.14em",color:"rgba(255,255,255,0.18)",textTransform:"uppercase",marginBottom:14}}>Legal</p>
-            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Helvetica Neue',Arial,sans-serif",marginBottom:9}}>Via Pisino 66, 47814 Bellaria Igea Marina (RN)</span>
-            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Helvetica Neue',Arial,sans-serif",marginBottom:9}}>VAT 04730050400</span>
-            <a href="/privacy" style={{display:"block",fontSize:12,color:"rgba(255,255,255,0.45)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Privacy & Cookie Policy</a>
+            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginBottom:9}}>Via Pisino 66, 47814 Bellaria Igea Marina (RN)</span>
+            <span style={{display:"block",fontSize:11,color:"rgba(255,255,255,0.2)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",marginBottom:9}}>VAT 04730050400</span>
+            <a href="/privacy" style={{display:"block",fontSize:12,color:"rgba(255,255,255,0.45)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Privacy & Cookie Policy</a>
           </div>
           <div>
             <p style={{fontSize:10,fontFamily:"monospace",letterSpacing:"0.14em",color:"rgba(255,255,255,0.18)",textTransform:"uppercase",marginBottom:14}}>Contact</p>
-            <a href="mailto:info@levery.it" style={{display:"block",fontSize:13,color:"rgba(255,255,255,0.45)",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none",marginBottom:9}}>info@levery.it</a>
-            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:13,color:"#A8E6CF",fontFamily:"'Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Book a call →</a>
+            <a href="mailto:info@levery.it" style={{display:"block",fontSize:13,color:"rgba(255,255,255,0.45)",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none",marginBottom:9}}>info@levery.it</a>
+            <a href="https://outlook.office.com/book/InfoLevert@levery.it/" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:13,color:"#A8E6CF",fontFamily:"'Lato','Helvetica Neue',Arial,sans-serif",textDecoration:"none"}}>Book a call →</a>
           </div>
         </div>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"16px 32px"}}>
