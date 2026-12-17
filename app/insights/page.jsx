@@ -12,6 +12,12 @@ const BOOKING="https://outlook.office.com/book/InfoLevert@levery.it/";
 
 // ─── ARTICLES ────────────────────────────────────────────────────────────────
 const ARTICLES=[
+  {slug:"trk-02-27",series:"Make It Digital",sub:"TRK-02",num:"01/27",domain:"digital",author:"AP",date:"Jan 7, 2027",
+   title:"From factory data to the construction site: the tools that follow the product along the value chain",
+   titleIt:"Dal dato di fabbrica al cantiere: gli strumenti che seguono il prodotto lungo la filiera",
+   excerpt:"Six digital tools that follow a construction product from factory data to the site: EPDs, existing documents, batch identity, BIM, site tracking and usage data.",
+   excerptIt:"Sei strumenti digitali che seguono un prodotto da costruzione dal dato di fabbrica al cantiere: EPD, documenti esistenti, identità del lotto, BIM, tracciamento in cantiere e dati d'uso.",
+   hero:"/images/blog/Trackunit-01_Trackunit.jpg"},
   {slug:"eco-02-26",series:"Make It Green",sub:"ECO-02",num:"12/26",domain:"green",author:"AP",date:"Nov 25, 2026",
    title:"Materials and building systems designed for circularity",
    titleIt:"Materiali e sistemi costruttivi progettati per la circolarità",
